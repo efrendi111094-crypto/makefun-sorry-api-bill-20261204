@@ -29,6 +29,7 @@ def main() -> None:
     assert 1 <= len(text) <= 140, f"message is {len(text)} chars"
     assert len(text.split()) <= 20, f"message is {len(text.split())} words"
     assert text.strip(), "message must not be only whitespace"
+    assert "\n" not in text, "message must be a single line"
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
 
